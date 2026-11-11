@@ -36,17 +36,15 @@ const OPTION_ROWS: { key: keyof Settings; title: string; body: string }[] = [
 ]
 
 const TOPIC_GROUPS: { title: string; description: string; ids: TopicId[] }[] = [
-  { title: "Foundations", description: "Core words, pronouns, and agreement", ids: ["prepositions", "questions", "pronouns", "plurals", "adjectives", "noun-adjective", "dual", "nisba"] },
+  { title: "Foundations", description: "Core words, pronouns, and agreement", ids: ["prepositions", "questions", "connectors", "pronouns", "plurals", "adjectives", "noun-adjective", "dual", "nisba"] },
   { title: "Verb forms", description: "Tenses, conjugation, and negation", ids: ["present", "future", "past", "present-negation", "past-negation", "laysa", "kana", "subjunctive", "verbal-sentences"] },
   { title: "Sentence patterns", description: "Build and analyze Arabic phrases and sentences", ids: ["attached-pronouns", "idaafa", "nominal-sentences", "roots-patterns"] },
-  { title: "Vocabulary", description: "Review all listed vocabulary with multiple choice", ids: ["vocabulary"] },
 ]
 
 const GROUP_TONES: Record<string, { border: string; header: string; badge: string; dot: string }> = {
   Foundations: { border: "border-emerald-200/80 dark:border-emerald-900/70", header: "bg-emerald-50/80 dark:bg-emerald-950/30", badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200", dot: "bg-emerald-500" },
   "Verb forms": { border: "border-sky-200/80 dark:border-sky-900/70", header: "bg-sky-50/80 dark:bg-sky-950/30", badge: "bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200", dot: "bg-sky-500" },
   "Sentence patterns": { border: "border-violet-200/80 dark:border-violet-900/70", header: "bg-violet-50/80 dark:bg-violet-950/30", badge: "bg-violet-100 text-violet-800 dark:bg-violet-900/60 dark:text-violet-200", dot: "bg-violet-500" },
-  Vocabulary: { border: "border-amber-200/80 dark:border-amber-900/70", header: "bg-amber-50/80 dark:bg-amber-950/30", badge: "bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200", dot: "bg-amber-500" },
 }
 
 export function Setup({

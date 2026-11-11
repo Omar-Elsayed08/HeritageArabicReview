@@ -1,5 +1,3 @@
-import type { Question } from "./questions"
-
 /** Vocabulary entries transcribed from the organized word lists in the supplied handouts. */
 const entries = `
 صديق|friend
@@ -648,6 +646,84 @@ const entries = `
 يمشي|walk
 يستمع|listen
 يبحث عن|look for
+خلال|during
+هواية|hobby
+هوايات|hobbies
+محاضرة|lecture
+محاضرات|lectures; seminars
+عطلة|break; vacation
+نهاية الأسبوع|weekend
+نشاط|activity
+نشاطات|activities
+تصوير|photography
+كرة السلة|basketball
+سباحة|swimming
+تقريباً|approximately; almost
+على الأقل|at least
+باكراً|early
+صباحاً|in the morning
+مساءً|in the evening
+ليلاً|at night
+عادةً|usually
+أحياناً|sometimes
+كل يوم|every day
+كل أسبوع|every week
+دائماً|always
+غداً|tomorrow
+أمس|yesterday
+اليوم|today
+الليلة|tonight
+وقت الفراغ|free time
+فراغ|free time; emptiness
+ترفيه|entertainment; recreation
+إجازة|vacation; holiday
+استراحة|rest; break
+تسوق|shopping
+مذاكرة|studying; review
+كتابة|writing
+قراءة|reading
+ممارسة|practice; doing (an activity)
+أمارس|I practice; I do (an activity)
+أتمشى|I take a walk
+أقوم|I get up
+أذهب إلى النوم|I go to sleep
+نادي|club
+نادٍ|club
+مطر|rain
+معتدل|mild; moderate
+درجة الحرارة|temperature
+رطوبة|humidity
+أصحو|I wake up
+أستيقظ|I wake up
+أنتهي من|I finish
+أتناول|I eat; have (a meal)
+أحتاج إلى|I need
+أستطيع|I can; I am able
+أقدر على|I can; I am able to
+أعزف|I play (an instrument)
+آلة موسيقية|musical instrument
+ممتعة|enjoyable (feminine)
+متنوعة|diverse (feminine)
+مختلفة|different (feminine)
+أشعر بـ|I feel
+برنامجي|my schedule; my program
+دراسي|academic; study-related
+إضافة إلى|in addition to
+واجبات|assignments; tasks
+صورة|picture; photograph
+مصور|photographer
+مسبح|swimming pool
+جري|running
+غناء|singing
+عزف|playing an instrument
+أيام الأسبوع|days of the week
+الإثنين|Monday
+الثلاثاء|Tuesday
+الأربعاء|Wednesday
+الخميس|Thursday
+الجمعة|Friday
+السبت|Saturday
+الأحد|Sunday
 `.trim()
 
 const groupedEntries = new Map<string, Set<string>>()
@@ -659,27 +735,7 @@ for (const line of entries.split("\n")) {
   translations.add(english)
   groupedEntries.set(arabic, translations)
 }
-const allEntries = Array.from(groupedEntries, ([arabic, translations]) => ({
+export const VOCABULARY_CARDS = Array.from(groupedEntries, ([arabic, translations]) => ({
   arabic,
   english: Array.from(translations).join("; "),
-}))
-
-function choicesFor(index: number, answer: string): string[] {
-  const choices = [answer]
-  for (let offset = 1; choices.length < 4 && offset < allEntries.length; offset++) {
-    const candidate = allEntries[(index + offset * 37) % allEntries.length].english
-    if (!choices.includes(candidate)) choices.push(candidate)
-  }
-  return choices.sort((a, b) => a.localeCompare(b))
-}
-
-export const VOCABULARY_QUESTIONS: Question[] = allEntries.map(({ arabic, english }, index) => ({
-  id: `vocabulary-${index + 1}`,
-  topic: "vocabulary",
-  sentence: "___",
-  answers: [english],
-  choices: choicesFor(index, english),
-  cue: arabic,
-  english: `${arabic} means “${english}.”`,
-  explanation: `The meaning of ${arabic} is “${english}.”`,
 }))

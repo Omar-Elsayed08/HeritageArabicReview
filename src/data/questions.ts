@@ -63,6 +63,17 @@ const questions: Raw[] = [
   { sentence: "في ___ مدينة وُلِدتِ؟ — وُلِدتُ في دمشق.", answers: ["أَيِّ", "أي"], english: "In which city were you born? — I was born in Damascus.", explanation: "أَيّ is followed by the noun it asks about." },
 ]
 
+const connectors: Raw[] = [
+  { sentence: "أذهب إلى المكتبة ___ أدرس.", answers: ["لِأَنَّ"], english: "I go to the library because I study.", explanation: "لِأَنَّ introduces a reason clause." },
+  { sentence: "أُحِبُّ الذهاب إلى السينما ___ مشاهدة الأفلام الجديدة.", answers: ["لِـ"], english: "I like going to the cinema to watch new movies.", explanation: "لِـ before a present verb gives purpose and takes the subjunctive: لِأُشَاهِدَ." },
+  { sentence: "الجو بارد، ___ سأبقى في البيت.", answers: ["لِذَلِكَ"], english: "The weather is cold, so I will stay home.", explanation: "لِذَلِكَ introduces the result." },
+  { sentence: "أريد أن أدرس، ___ أشعر بالتعب.", answers: ["لَكِنْ"], english: "I want to study, but I feel tired.", explanation: "لَكِنْ introduces a contrast." },
+  { sentence: "أستيقظ من النوم، ___ أشرب القهوة.", answers: ["ثُمَّ"], english: "I wake up, then I drink coffee.", explanation: "ثُمَّ marks the next event in a sequence." },
+  { sentence: "أذهب إلى المكتبة ___ الدراسة.", answers: ["لِـ"], english: "I go to the library for studying.", explanation: "لِـ before a verbal noun expresses purpose: لِلدِّرَاسَةِ." },
+  { sentence: "أذهب إلى النوم ___ مشاهدة التلفزيون.", answers: ["بَعْدَ"], english: "I go to sleep after watching television.", explanation: "بَعْدَ is followed here by the verbal noun مُشَاهَدَةِ in an إضافة." },
+  { sentence: "لا أحب الأكل في الكافتيريا، ___ أحب المطاعم القريبة.", answers: ["بَلْ"], english: "I do not like eating in the cafeteria; instead, I like nearby restaurants.", explanation: "بَلْ corrects or replaces the preceding idea." },
+]
+
 const pronouns: Raw[] = [
   { cue: "أنا وأمي", sentence: "___ من الأردن.", answers: ["نَحْنُ"], english: "We are from Jordan.", explanation: "\"Me + someone else\" becomes نَحْنُ." },
   { cue: "أخي", sentence: "___ في الجامعة الآن.", answers: ["هُوَ"], english: "He is at the university now.", explanation: "One male being talked about is هُوَ." },
@@ -507,6 +518,7 @@ function tag(topic: TopicId, list: Raw[]): Question[] {
 export const QUESTIONS: Question[] = [
   ...tag("prepositions", prepositions),
   ...tag("questions", questions),
+  ...tag("connectors", connectors),
   ...tag("pronouns", pronouns),
   ...tag("present", present),
   ...tag("future", future),
@@ -527,7 +539,3 @@ export const QUESTIONS: Question[] = [
   ...tag("verbal-sentences", verbalSentences),
   ...tag("roots-patterns", rootsPatterns),
 ]
-
-// The large vocabulary unit is generated from a deduplicated glossary.
-import { VOCABULARY_QUESTIONS } from "./vocabulary"
-QUESTIONS.push(...VOCABULARY_QUESTIONS)

@@ -115,15 +115,11 @@ export function Results({ questions, records, onRetryMissed, onRestart, onSetup 
                       <span>{TOPIC_MAP[q.topic].title}</span>
                       <span>{r.outcome === "revealed" ? "Revealed" : r.outcome === "spelling" ? "Spelling" : "Incorrect"}</span>
                     </div>
-                    {q.topic === "vocabulary" ? (
-                      <p className="text-sm"><bdi dir="rtl" className="font-arabic text-xl">{q.cue}</bdi><span className="mx-2 text-muted-foreground">means</span><span className="rounded bg-emerald-100 px-1.5 text-emerald-800">{q.answers[0]}</span></p>
-                    ) : (
-                      <p dir="rtl" className="font-arabic text-xl leading-loose">
-                        {q.sentence.split("___")[0]}
-                        <span className="mx-1 rounded bg-emerald-100 px-1.5 text-emerald-800">{q.answers[0]}</span>
+                    <p dir="rtl" className="font-arabic text-xl leading-loose">
+                      {q.sentence.split("___")[0]}
+                      <span className="mx-1 rounded bg-emerald-100 px-1.5 text-emerald-800">{q.answers[0]}</span>
                         {q.sentence.split("___")[1]}
-                      </p>
-                    )}
+                    </p>
                     {r.input.trim() && (
                       <p className="text-sm text-muted-foreground">
                         You wrote:{" "}

@@ -206,13 +206,7 @@ export function Quiz({ questions, settings, onFinish, onExit, onCorrect }: Props
             <p className="text-sm leading-relaxed text-muted-foreground">{topic.instruction}</p>
           </div>
 
-          {q.topic === "vocabulary" ? (
-            <div className="relative overflow-hidden rounded-3xl border border-primary/12 bg-gradient-to-br from-primary/[0.09] via-primary/[0.035] to-accent/30 p-6 text-center sm:p-9">
-              <span className="text-[10px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">Vocabulary check</span>
-              <p className="mt-2 text-sm text-muted-foreground">What does this word mean?</p>
-              <p dir="rtl" className="mt-3 font-arabic text-4xl text-primary sm:text-5xl">{q.cue}</p>
-            </div>
-          ) : q.cue && (
+          {q.cue && (
             <div className="flex justify-start">
               <span
                 dir="rtl"
@@ -313,7 +307,6 @@ export function Quiz({ questions, settings, onFinish, onExit, onCorrect }: Props
               outcome={outcome}
               modelAnswer={q.answers[0]}
               filledSentence={filledSentence}
-              vocabularyWord={q.topic === "vocabulary" ? q.cue : undefined}
               english={q.english}
               explanation={q.explanation}
               spellingNote={outcome === "correct" && needsSpellingNote(current!.input, q.answers)}

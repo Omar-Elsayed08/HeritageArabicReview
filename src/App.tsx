@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { BookOpenText, Download, PanelsTopLeft, Play, Shuffle, X } from "lucide-react"
+import { BookOpenText, Download, Layers, PanelsTopLeft, Play, Shuffle, X } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Setup } from "@/components/Setup"
 import { GrammarUses } from "@/components/GrammarUses"
+import { VocabularyFlashcards } from "@/components/VocabularyFlashcards"
 import { Quiz } from "@/components/Quiz"
 import { Results } from "@/components/Results"
 import { QUESTIONS, type Question } from "@/data/questions"
@@ -47,6 +48,7 @@ export default function App() {
     settings: DEFAULT_SETTINGS,
   })
   const [mastery, setMastery] = usePersistentState<Mastery>("ahq-mastery", {})
+  const [vocabularyMarks, setVocabularyMarks] = usePersistentState<Record<string, "correct" | "incorrect">>("ahq-vocabulary-marks", {})
   const [session, setSession] = useState<Question[]>([])
   const [records, setRecords] = useState<AnswerRecord[]>([])
   const [sessionKey, setSessionKey] = useState(0)
@@ -59,9 +61,9 @@ export default function App() {
     const known = new Set(TOPICS.map((topic) => topic.id))
     const selected = Array.isArray(prefs.selected) ? prefs.selected.filter((id) => known.has(id)) : []
     const newTopics: TopicId[] = [
-      "present-negation", "past-negation", "laysa", "kana", "attached-pronouns",
+      "present-negation", "past-negation", "laysa", "kana", "attached-pronouns", "connectors",
       "future", "dual", "noun-adjective", "idaafa", "nominal-sentences", "nisba", "subjunctive",
-      "verbal-sentences", "roots-patterns", "vocabulary",
+      "verbal-sentences", "roots-patterns",
     ]
     const additions = newTopics.filter((id) => !selected.includes(id))
     if (additions.length) setPrefs((current) => ({ ...current, selected: [...selected, ...additions] }))
@@ -166,6 +168,7 @@ export default function App() {
             <TabsList className="hidden h-12 border border-border/70 bg-card/70 p-1 shadow-sm sm:flex sm:w-fit">
               <TabsTrigger value="practice">Practice</TabsTrigger>
               <TabsTrigger value="uses">Grammar uses</TabsTrigger>
+              <TabsTrigger value="vocabulary">Vocabulary cards</TabsTrigger>
             </TabsList>
             <TabsContent value="practice" className="animate-screen-enter">
               <Setup
@@ -199,6 +202,9 @@ export default function App() {
             <TabsContent value="uses" className="animate-screen-enter">
               <GrammarUses onPracticeTopic={startTopic} />
             </TabsContent>
+            <TabsContent value="vocabulary" className="animate-screen-enter">
+              <VocabularyFlashcards marks={vocabularyMarks} onMarks={setVocabularyMarks} />
+            </TabsContent>
           </Tabs>
         )}
 
@@ -210,6 +216,9 @@ export default function App() {
               </button>
               <button type="button" onClick={() => setSetupTab("uses")} aria-current={setupTab === "uses" ? "page" : undefined} className={`flex min-h-12 min-w-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[10px] font-medium transition-colors ${setupTab === "uses" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"}`}>
                 <BookOpenText className="size-5" />Grammar
+              </button>
+              <button type="button" onClick={() => setSetupTab("vocabulary")} aria-current={setupTab === "vocabulary" ? "page" : undefined} className={`flex min-h-12 min-w-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[10px] font-medium transition-colors ${setupTab === "vocabulary" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"}`}>
+                <Layers className="size-5" />Words
               </button>
               {setupTab === "practice" && (() => {
                 const selected = Array.isArray(prefs.selected) ? prefs.selected : []

@@ -1,6 +1,7 @@
 export type TopicId =
   | "prepositions"
   | "questions"
+  | "connectors"
   | "pronouns"
   | "present"
   | "future"
@@ -20,7 +21,6 @@ export type TopicId =
   | "subjunctive"
   | "verbal-sentences"
   | "roots-patterns"
-  | "vocabulary"
 
 export interface TopicUse {
   label: string
@@ -76,6 +76,20 @@ export const TOPICS: Topic[] = [
       { label: "How many", arabic: "كَمْ", note: "Followed by a singular noun with tanween fatha: كَمْ صَفًّا عِنْدَكَ؟" },
       { label: "Which", arabic: "أَيّ / أَيَّة", note: "Followed by a noun in the genitive: فِي أَيِّ جَامِعَةٍ تَدْرُسُ؟" },
       { label: "Why", arabic: "لِمَاذَا", note: "Usually answered with لِأَنَّ: لِمَاذَا تُحِبُّ العَرَبِيَّةَ؟" },
+    ],
+  },
+  {
+    id: "connectors", title: "Conjunctions & Connectors", arabicTitle: "أَدَوَاتُ الرَّبْط",
+    summary: "Link ideas with because, so, but, then, and time expressions.",
+    instruction: "Choose the connector that fits the relationship between the two ideas.",
+    bank: ["لِأَنَّ", "بِسَبَبِ", "لِذَلِكَ", "لَكِنْ", "وَلَكِنْ", "ثُمَّ", "بَعْدَ", "قَبْلَ", "بَلْ", "فَـ"],
+    uses: [
+      { label: "Reason clause", arabic: "لِأَنَّ", note: "Because introduces a full reason clause: أَبْقَى فِي البَيْتِ لِأَنَّ الجَوَّ بَارِدٌ. Its noun is منصوب." },
+      { label: "Reason noun", arabic: "بِسَبَبِ", note: "Because of introduces a noun phrase: تَأَخَّرْتُ بِسَبَبِ الزِّحَامِ." },
+      { label: "Result", arabic: "لِذَلِكَ", note: "Therefore links a reason to its result: الجَوُّ بَارِدٌ، لِذَلِكَ لَنْ أَخْرُجَ." },
+      { label: "Contrast", arabic: "لَكِنْ / وَلَكِنْ", note: "But introduces a contrast. وَلَكِنْ connects smoothly to the previous clause." },
+      { label: "Sequence and time", arabic: "ثُمَّ، بَعْدَ، قَبْلَ", note: "ثُمَّ = then; بَعْدَ = after; قَبْلَ = before. بَعْدَ and قَبْلَ are followed by a noun or المصدر: بَعْدَ الدِّرَاسَةِ." },
+      { label: "Correction / consequence", arabic: "بَلْ / فَـ", note: "بَلْ corrects or replaces an idea (not X, but Y); فَـ can connect an immediate result: تَعِبْتُ فَنِمْتُ." },
     ],
   },
   {
@@ -177,6 +191,7 @@ export const TOPICS: Topic[] = [
     instruction: "Complete the sentence with the present-tense verb negated by لَا.",
     uses: [
       { label: "Present negation", arabic: "لَا + المُضَارِع", note: "Place لَا before a present-tense verb: لَا أُحِبُّ اللَّحْمَ (I do not like meat)." },
+      { label: "Habitual vs. immediate", note: "لَا usually negates a habit or general statement; لَنْ + subjunctive negates a future action: لَنْ أَذْهَبَ غَدًا." },
     ],
   },
   {
@@ -187,6 +202,7 @@ export const TOPICS: Topic[] = [
     instruction: "Complete the sentence with مَا and the past-tense verb.",
     uses: [
       { label: "Past negation", arabic: "مَا + المَاضِي", note: "مَا comes before the past-tense verb: مَا نَجَحْتُ فِي الاِمْتِحَانِ (I did not pass the exam)." },
+      { label: "Alternative past negation", arabic: "لَمْ + المُضَارِع المَجْزُوم", note: "لَمْ gives a past negative meaning with a present-form verb in the jussive: لَمْ أَذْهَبْ (I did not go). Drop ن from dual and masculine plural forms: لَمْ يَذْهَبُوا." },
     ],
   },
   {
@@ -258,7 +274,7 @@ export const TOPICS: Topic[] = [
     id: "subjunctive", title: "Subjunctive Present", arabicTitle: "المُضَارِعُ المَنْصُوب",
     summary: "Use the subjunctive after أنْ, لِـ, كَيْ, and related expressions.",
     instruction: "Conjugate the present verb in the subjunctive after the trigger phrase.",
-    uses: [{ label: "Common triggers", arabic: "أَنْ، لِـ، كَيْ، لِكَيْ", note: "These are followed by the subjunctive: أُرِيدُ أَنْ أَدْرُسَ." }, { label: "Endings", note: "Sound singular verbs take fatḥa; dual and masculine plural verbs drop ن; feminine plural keeps نَ." }],
+    uses: [{ label: "Common triggers", arabic: "أَنْ، لِـ، كَيْ، لِكَيْ", note: "These are followed by the subjunctive: أُرِيدُ أَنْ أَدْرُسَ." }, { label: "Endings", note: "Sound singular verbs take fatḥa; dual and masculine plural verbs drop ن; feminine plural keeps نَ." }, { label: "Purpose لِـ", note: "لِـ + subjunctive expresses purpose: أَذْهَبُ إِلَى المَكْتَبَةِ لِأَدْرُسَ (I go to the library to study)." }],
   },
   {
     id: "verbal-sentences", title: "Verbal Sentences", arabicTitle: "الجُمْلَةُ الفِعْلِيَّة",
@@ -270,13 +286,7 @@ export const TOPICS: Topic[] = [
     id: "roots-patterns", title: "Roots & Patterns", arabicTitle: "الجِذْرُ وَالوَزْن",
     summary: "Connect related Arabic words through shared roots and patterns.",
     instruction: "Identify the word that shares the root or pattern described.",
-    uses: [{ label: "Root", note: "Many Arabic words share a consonant root that carries a core meaning, such as د-ر-س in دَرَسَ، دِرَاسَة، مَدْرَسَة." }, { label: "Pattern", note: "A word pattern adds a common meaning to the root, such as مَفْعَل for a place: مَدْرَسَة." }],
-  },
-  {
-    id: "vocabulary", title: "Vocabulary (Multiple Choice)", arabicTitle: "المُفْرَدَات",
-    summary: "Review the vocabulary lists from all five handouts in one multiple-choice unit.",
-    instruction: "Choose the English meaning of the Arabic word or phrase.",
-    uses: [{ label: "Study tip", note: "The unit combines listed vocabulary from the family, daily activities, and Quiz 2 review materials." }],
+    uses: [{ label: "Root", note: "Many Arabic words share a consonant root that carries a core meaning, such as د-ر-س in دَرَسَ، دِرَاسَة، مَدْرَسَة." }, { label: "Pattern", note: "A word pattern adds a common meaning to the root, such as مَفْعَل for a place: مَدْرَسَة." }, { label: "Verbal noun (المصدر)", arabic: "دَرَسَ ← دِرَاسَة", note: "المصدر names the action without tense, like ‘studying’ or ‘study.’ Its pattern is often learned with the verb: كَتَبَ ← كِتَابَة، جَلَسَ ← جُلُوس، تَرْجَمَ ← تَرْجَمَة." }, { label: "Case in a sentence", note: "A verbal noun is genitive after a preposition (بَعْدَ الدِّرَاسَةِ), nominative as a subject (الدِّرَاسَةُ مُهِمَّةٌ), and genitive as the second noun in an إضافة (نِهَايَةُ الأُسْبُوعِ)." }],
   },
 ]
 
