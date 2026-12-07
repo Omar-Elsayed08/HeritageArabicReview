@@ -258,6 +258,21 @@ const pastNegation: Raw[] = [
   { cue: "ولد", sentence: "أخي ___ في مدينة دمشق.", answers: ["مَا وُلِدَ"], english: "My brother was not born in Damascus.", explanation: "مَا negates the past form وُلِدَ." },
 ]
 
+const mixedNegation: Raw[] = [
+  { sentence: "أنا ___ في البيت الآن؛ أنا في الجامعة.", answers: ["لَسْتُ"], english: "I am not at home now; I am at the university.", explanation: "A present nominal sentence takes the appropriate form of لَيْسَ." },
+  { sentence: "أختي ___ القهوة كل صباح.", answers: ["لَا تَشْرَبُ"], english: "My sister does not drink coffee every morning.", explanation: "A habitual present verb is negated with لَا." },
+  { sentence: "نحن ___ إلى المكتبة أمس.", answers: ["مَا ذَهَبْنَا", "لَمْ نَذْهَبْ"], english: "We did not go to the library yesterday.", explanation: "Past negation can use مَا with the past verb or لَمْ with the jussive present." },
+  { sentence: "الطالبان ___ إلى الصف بعدُ.", answers: ["لَمْ يَصِلَا"], english: "The two students have not arrived to class yet.", explanation: "لَمْ negates a past event using the jussive; the dual drops ن from the present form." },
+  { sentence: "أنا ___ غدًا؛ عندي امتحان.", answers: ["لَنْ أَسَافِرَ"], english: "I will not travel tomorrow; I have an exam.", explanation: "لَنْ negates a future action and makes the present verb subjunctive." },
+  { sentence: "يا طلاب، ___ في الصف!", answers: ["لَا تَتَكَلَّمُوا"], english: "Students, do not talk in class!", explanation: "A prohibition uses لَا الناهية with a jussive verb; the plural drops ن." },
+  { sentence: "أمي ___ في البنك؛ هي تعمل في مركز علمي.", answers: ["لَيْسَتْ"], english: "My mother is not at the bank; she works at a science center.", explanation: "Negate the present nominal sentence with feminine singular لَيْسَتْ." },
+  { sentence: "أصدقائي ___ من كندا؛ هم من الجزائر.", answers: ["لَيْسُوا"], english: "My friends are not from Canada; they are from Algeria.", explanation: "لَيْسَ agrees with the masculine or mixed plural subject." },
+  { sentence: "هي ___ في الجامعة العام الماضي.", answers: ["مَا دَرَسَتْ", "لَمْ تَدْرُسْ"], english: "She did not study at the university last year.", explanation: "Negate a past event with مَا plus past, or لَمْ plus jussive." },
+  { sentence: "هو ___ الرسالة بعدُ.", answers: ["لَمَّا يَكْتُبْ"], english: "He has not written the letter yet.", explanation: "لَمَّا means ‘not yet’ and takes a jussive verb." },
+  { sentence: "الطلاب ___ إلى الجامعة غدًا.", answers: ["لَنْ يَذْهَبُوا"], english: "The students will not go to the university tomorrow.", explanation: "لَنْ negates future; the subjunctive plural drops ن." },
+  { sentence: "أنا ___ متزوجًا؛ أنا أعزب.", answers: ["لَسْتُ"], english: "I am not married; I am single.", explanation: "Use لَيْسَ for present negation of a nominal sentence." },
+]
+
 const laysa: Raw[] = [
   { cue: "لَيْسَ + أنا", sentence: "___ طالبًا، أنا أستاذ.", answers: ["لَسْتُ"], english: "I am not a student; I am a teacher.", explanation: "The first-person singular form of لَيْسَ is لَسْتُ." },
   { cue: "لَيْسَ + نحن", sentence: "___ من مصر، نحن من الأردن.", answers: ["لَسْنَا"], english: "We are not from Egypt; we are from Jordan.", explanation: "نَحْنُ takes لَسْنَا." },
@@ -465,6 +480,21 @@ const subjunctive: Raw[] = [
   { cue: "سَهِرَ (هو)", sentence: "أبي يرفض أن ___ متأخراً.", answers: ["يَسْهَرَ"], english: "My father refuses to stay up late.", explanation: "أَنْ after يرفض triggers the subjunctive ending ـَ." },
 ]
 
+const jussive: Raw[] = [
+  { cue: "ذَهَبَ (أنا)", sentence: "لَمْ ___ إلى الجامعة أمس.", answers: ["أَذْهَبْ"], english: "I did not go to the university yesterday.", explanation: "لَمْ makes the present verb jussive; the sound-final verb takes sukūn." },
+  { cue: "وَصَلَ (هو)", sentence: "لَمَّا ___ الأستاذُ بعدُ.", answers: ["يَصِلْ"], english: "The professor has not arrived yet.", explanation: "لَمَّا means ‘not yet’ and takes a jussive present verb." },
+  { cue: "كَتَبَ (أنتَ)", sentence: "لَا ___ على الجدار.", answers: ["تَكْتُبْ"], english: "Do not write on the wall.", explanation: "لَا النَّاهِيَة prohibits an action and makes the verb jussive." },
+  { cue: "جَلَسَ (أنتِ)", sentence: "لَا ___ هنا يا ليلى.", answers: ["تَجْلِسِي"], english: "Do not sit here, Layla.", explanation: "The five-verb form تَجْلِسِينَ drops ن after لَا النَّاهِيَة." },
+  { cue: "كَتَبَ (أنتم)", sentence: "لَمْ ___ الواجب بعد.", answers: ["تَكْتُبُوا"], english: "You all have not written the homework yet.", explanation: "Drop ن from the masculine plural: تَكْتُبُونَ → تَكْتُبُوا." },
+  { cue: "كَتَبَ (هما)", sentence: "الطالبان لم ___ الدرس.", answers: ["يَكْتُبَا"], english: "The two students did not write the lesson.", explanation: "Drop ن from the dual form: يَكْتُبَانِ → يَكْتُبَا." },
+  { cue: "سَعَى (هو)", sentence: "لم ___ أخي إلى النجاح وحده.", answers: ["يَسْعَ"], english: "My brother did not strive for success alone.", explanation: "A weak-final verb drops its final weak letter in the jussive: يَسْعَى → يَسْعَ." },
+  { cue: "رَمَى (هو)", sentence: "لم ___ الولدُ الكرةَ بعيداً.", answers: ["يَرْمِ"], english: "The boy did not throw the ball far.", explanation: "A weak-final verb drops its final ي in the jussive: يَرْمِي → يَرْمِ." },
+  { cue: "قرأ (هو)", sentence: "لِـ___ الطالبُ الفقرةَ بصوتٍ عالٍ.", answers: ["يَقْرَأْ"], english: "Let the student read the paragraph aloud.", explanation: "لَامُ الأَمْر makes the following present verb jussive: لِيَقْرَأْ." },
+  { cue: "نجح (أنتَ)", sentence: "إِنْ تدرسْ بجدٍّ، ___ في الامتحان.", answers: ["تَنْجَحْ"], english: "If you study hard, you will succeed in the exam.", explanation: "إِنْ الشرطية makes both the condition and its result jussive." },
+  { cue: "كتب (هن)", sentence: "الطالبات لم ___ الرسالةَ بعد.", answers: ["يَكْتُبْنَ"], english: "The female students have not written the letter yet.", explanation: "The feminine plural ending نَ remains; it is not dropped in the jussive." },
+  { cue: "نسي (أنتِ)", sentence: "لا ___ كتبكِ يا مريم.", answers: ["تَنْسَيْ"], english: "Do not forget your books, Maryam.", explanation: "The five-verb feminine singular form drops ن: تَنْسَيْنَ → لَا تَنْسَيْ." },
+]
+
 const verbalSentences: Raw[] = [
   { cue: "ذَهَبَ", sentence: "___ الطلابُ إلى الجامعة.", answers: ["ذَهَبَ"], english: "The students went to the university.", explanation: "In a verb-first sentence with a plural subject, the past verb commonly stays singular." },
   { cue: "دَرَسَ", sentence: "___ الطالباتُ في المكتبة.", answers: ["تَدْرُسُ"], english: "The female students study in the library.", explanation: "A verb before a plural subject is usually singular; feminine plural subject takes feminine singular verb agreement." },
@@ -527,6 +557,7 @@ export const QUESTIONS: Question[] = [
   ...tag("adjectives", adjectives),
   ...tag("present-negation", presentNegation),
   ...tag("past-negation", pastNegation),
+  ...tag("mixed-negation", mixedNegation),
   ...tag("laysa", laysa),
   ...tag("kana", kana),
   ...tag("attached-pronouns", attachedPronouns),
@@ -536,6 +567,7 @@ export const QUESTIONS: Question[] = [
   ...tag("nominal-sentences", nominalSentences),
   ...tag("nisba", nisba),
   ...tag("subjunctive", subjunctive),
+  ...tag("jussive", jussive),
   ...tag("verbal-sentences", verbalSentences),
   ...tag("roots-patterns", rootsPatterns),
 ]

@@ -3,7 +3,7 @@ import { Search, X } from "lucide-react"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { TOPICS, type TopicId } from "@/data/topics"
+import { TOPICS, VERB_TENSE_COLUMNS, VERB_TENSE_ROWS, type TopicId } from "@/data/topics"
 
 export function GrammarUses({ onPracticeTopic }: { onPracticeTopic: (topic: TopicId) => void }) {
   const [search, setSearch] = useState("")
@@ -31,6 +31,38 @@ export function GrammarUses({ onPracticeTopic }: { onPracticeTopic: (topic: Topi
         <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find a grammar topic or use" aria-label="Search grammar topics" className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
         {search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="flex size-9 shrink-0 items-center justify-center rounded-lg hover:bg-muted hover:text-foreground"><X className="size-4" /></button>}
       </label>
+
+      <Card className="overflow-hidden border-primary/20">
+        <CardHeader className="p-4 pb-3 sm:p-6">
+          <CardTitle className="text-base sm:text-lg">Core verb forms</CardTitle>
+          <CardDescription>Quick comparison of the requested forms using كَتَبَ.</CardDescription>
+        </CardHeader>
+        <CardContent className="overflow-x-auto px-0 pb-0 sm:px-0">
+          <table className="w-full min-w-[44rem] border-collapse text-sm" dir="rtl">
+            <thead>
+              <tr className="border-y bg-muted/40">
+                {VERB_TENSE_COLUMNS.map((column) => (
+                  <th key={column.key} scope="col" className="px-4 py-3 text-right font-medium">
+                    <span className="block font-arabic text-base text-primary">{column.arabic}</span>
+                    <span className="mt-0.5 block text-xs font-normal text-muted-foreground" dir="ltr">{column.english}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {VERB_TENSE_ROWS.map((row, rowIndex) => (
+                <tr key={rowIndex} className="border-b last:border-0">
+                  {row.map((value, columnIndex) => (
+                    <td key={`${rowIndex}-${columnIndex}`} className="px-4 py-3 font-arabic text-base whitespace-nowrap">
+                      {value}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-4 md:grid-cols-2">
       {matchingTopics.map((t, index) => (

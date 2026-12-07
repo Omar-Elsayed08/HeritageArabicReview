@@ -37,7 +37,7 @@ const OPTION_ROWS: { key: keyof Settings; title: string; body: string }[] = [
 
 const TOPIC_GROUPS: { title: string; description: string; ids: TopicId[] }[] = [
   { title: "Foundations", description: "Core words, pronouns, and agreement", ids: ["prepositions", "questions", "connectors", "pronouns", "plurals", "adjectives", "noun-adjective", "dual", "nisba"] },
-  { title: "Verb forms", description: "Tenses, conjugation, and negation", ids: ["present", "future", "past", "present-negation", "past-negation", "laysa", "kana", "subjunctive", "verbal-sentences"] },
+  { title: "Verb forms", description: "Tenses, conjugation, and verb moods", ids: ["present", "future", "past", "present-negation", "past-negation", "jussive", "laysa", "kana", "subjunctive", "verbal-sentences"] },
   { title: "Sentence patterns", description: "Build and analyze Arabic phrases and sentences", ids: ["attached-pronouns", "idaafa", "nominal-sentences", "roots-patterns"] },
 ]
 

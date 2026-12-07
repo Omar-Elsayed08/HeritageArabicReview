@@ -61,7 +61,7 @@ export default function App() {
     const known = new Set(TOPICS.map((topic) => topic.id))
     const selected = Array.isArray(prefs.selected) ? prefs.selected.filter((id) => known.has(id)) : []
     const newTopics: TopicId[] = [
-      "present-negation", "past-negation", "laysa", "kana", "attached-pronouns", "connectors",
+      "present-negation", "past-negation", "jussive", "laysa", "kana", "attached-pronouns", "connectors",
       "future", "dual", "noun-adjective", "idaafa", "nominal-sentences", "nisba", "subjunctive",
       "verbal-sentences", "roots-patterns",
     ]

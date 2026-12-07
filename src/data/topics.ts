@@ -10,6 +10,8 @@ export type TopicId =
   | "adjectives"
   | "present-negation"
   | "past-negation"
+  | "mixed-negation"
+  | "jussive"
   | "laysa"
   | "kana"
   | "attached-pronouns"
@@ -37,6 +39,22 @@ export interface Topic {
   uses: TopicUse[]
   bank?: string[]
 }
+
+/** Core verb forms shown together in the grammar reference table. */
+export const VERB_TENSE_COLUMNS = [
+  { key: "jussive", arabic: "المُضَارِعُ المَجْزُوم", english: "Jussive present" },
+  { key: "subjunctive", arabic: "المُضَارِعُ المَنْصُوب", english: "Subjunctive present" },
+  { key: "indicative", arabic: "المُضَارِعُ المَرْفُوع", english: "Indicative present" },
+  { key: "past", arabic: "المَاضِي", english: "Past" },
+  { key: "pronoun", arabic: "الضَّمِير", english: "Pronoun" },
+] as const
+
+export const VERB_TENSE_ROWS = [
+  ["لَمْ أَكْتُبْ", "أَنْ أَكْتُبَ", "أَكْتُبُ", "كَتَبْتُ", "أَنَا"],
+  ["لَمْ تَكْتُبْ", "أَنْ تَكْتُبَ", "تَكْتُبُ", "كَتَبْتَ", "أَنْتَ"],
+  ["لَمْ يَكْتُبْ", "أَنْ يَكْتُبَ", "يَكْتُبُ", "كَتَبَ", "هُوَ"],
+  ["لَمْ نَكْتُبْ", "أَنْ نَكْتُبَ", "نَكْتُبُ", "كَتَبْنَا", "نَحْنُ"],
+] as const
 
 export const TOPICS: Topic[] = [
   {
@@ -202,7 +220,28 @@ export const TOPICS: Topic[] = [
     instruction: "Complete the sentence with مَا and the past-tense verb.",
     uses: [
       { label: "Past negation", arabic: "مَا + المَاضِي", note: "مَا comes before the past-tense verb: مَا نَجَحْتُ فِي الاِمْتِحَانِ (I did not pass the exam)." },
-      { label: "Alternative past negation", arabic: "لَمْ + المُضَارِع المَجْزُوم", note: "لَمْ gives a past negative meaning with a present-form verb in the jussive: لَمْ أَذْهَبْ (I did not go). Drop ن from dual and masculine plural forms: لَمْ يَذْهَبُوا." },
+    ],
+  },
+  {
+    id: "jussive", title: "Jussive Present", arabicTitle: "المُضَارِعُ المَجْزُوم",
+    summary: "Use the jussive after particles of negation, prohibition, command, and condition.",
+    instruction: "Recognize the trigger, then form the present verb with its jussive ending.",
+    uses: [
+      { label: "Common triggers", arabic: "لَمْ، لَمَّا، لَا النَّاهِيَة، لَامُ الأَمْر، إِنْ الشَّرْطِيَّة", note: "These make a following present verb مجزوم: لَمْ أَذْهَبْ (did not go), لَمَّا يَصِلْ (has not arrived yet), لَا تُهْمِلْ (don't neglect), لِيَكْتُبْ (let him write), إِنْ تَجْتَهِدْ تَنْجَحْ (if you work hard, you succeed)." },
+      { label: "Sound verbs", arabic: "السُّكُون", note: "A regular verb ending in a consonant takes sukūn: يَكْتُبُ → لَمْ يَكْتُبْ; تَجْلِسِينَ → لَا تَجْلِسِي." },
+      { label: "Five verbs", arabic: "حَذْفُ النُّون", note: "Drop final ن from dual and masculine plural forms: يَكْتُبَانِ → لَمْ يَكْتُبَا; تَكْتُبُونَ → لَا تَكْتُبُوا; تَكْتُبِينَ → لَا تَكْتُبِي." },
+      { label: "Weak-final verbs", arabic: "حَذْفُ حَرْفِ العِلَّة", note: "Drop final ا / و / ي: يَسْعَى → لَمْ يَسْعَ; يَدْعُو → لَمْ يَدْعُ; يَرْمِي → لَمْ يَرْمِ." },
+      { label: "Feminine plural", arabic: "نُونُ النِّسْوَة", note: "The feminine plural ending remains: هُنَّ يَكْتُبْنَ → لَمْ يَكْتُبْنَ." },
+    ],
+  },
+  {
+    id: "mixed-negation",
+    title: "Mixed Negation",
+    arabicTitle: "أَسَالِيبُ النَّفْي",
+    summary: "Choose the right Arabic negation form from context, without a particle hint.",
+    instruction: "Negate the sentence to match its meaning and time. Decide which form and verb ending belong in the blank.",
+    uses: [
+      { label: "Verbs and nominal sentences", arabic: "لَا، مَا، لَمْ، لَمَّا، لَنْ، لَيْسَ", note: "Use context to distinguish habits and current facts, past events, ‘not yet,’ future negation, and prohibitions. Adjust the verb mood and endings when needed." },
     ],
   },
   {
