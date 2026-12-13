@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Check, RotateCcw, Shuffle, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -21,6 +21,24 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
   const index = position
   const card = cards[index]
   const mastered = vocabularyCards.filter(({ arabic }) => marks[arabic] === "correct").length
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (!card) return
+      if (event.key === "ArrowUp") {
+        event.preventDefault()
+        setFlipped(true)
+      } else if (event.key === "ArrowRight" && flipped) {
+        event.preventDefault()
+        advance("correct")
+      } else if (event.key === "ArrowLeft" && flipped) {
+        event.preventDefault()
+        advance("incorrect")
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [card, flipped])
 
   function advance(mark: "correct" | "incorrect") {
     if (!card) return
