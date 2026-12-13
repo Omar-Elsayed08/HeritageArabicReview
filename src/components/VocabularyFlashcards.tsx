@@ -3,23 +3,24 @@ import { Check, RotateCcw, Shuffle, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
-import { VOCABULARY_CARDS } from "@/data/vocabulary"
+import { FINAL_VOCABULARY_CARDS, VOCABULARY_CARDS } from "@/data/vocabulary"
 import { cn } from "@/lib/utils"
 
 type Mark = Record<string, "correct" | "incorrect">
 
-export function VocabularyFlashcards({ marks, onMarks }: { marks: Mark; onMarks: (marks: Mark) => void }) {
+export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { marks: Mark; onMarks: (marks: Mark) => void; finalOnly?: boolean }) {
+  const vocabularyCards = finalOnly ? FINAL_VOCABULARY_CARDS : VOCABULARY_CARDS
   const [position, setPosition] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [reviewPile, setReviewPile] = useState(false)
-  const [order, setOrder] = useState<number[]>(() => VOCABULARY_CARDS.map((_, i) => i))
+  const [order, setOrder] = useState<number[]>(() => vocabularyCards.map((_, i) => i))
   const cards = useMemo(() => {
-    const indexes = reviewPile ? order.filter((i) => marks[VOCABULARY_CARDS[i].arabic] === "incorrect") : order
-    return indexes.map((i) => VOCABULARY_CARDS[i])
-  }, [marks, reviewPile, order])
+    const indexes = reviewPile ? order.filter((i) => marks[vocabularyCards[i].arabic] === "incorrect") : order
+    return indexes.map((i) => vocabularyCards[i])
+  }, [marks, reviewPile, order, vocabularyCards])
   const index = position
   const card = cards[index]
-  const mastered = Object.values(marks).filter((mark) => mark === "correct").length
+  const mastered = vocabularyCards.filter(({ arabic }) => marks[arabic] === "correct").length
 
   function advance(mark: "correct" | "incorrect") {
     if (!card) return
@@ -41,8 +42,8 @@ export function VocabularyFlashcards({ marks, onMarks }: { marks: Mark; onMarks:
 
   return <div className="mx-auto max-w-3xl space-y-5 pb-5">
     <div className="flex flex-wrap items-end justify-between gap-3">
-      <div><p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase">Vocabulary practice</p><h2 className="mt-1 text-2xl font-semibold tracking-tight">Flashcards</h2><p className="mt-1 text-sm text-muted-foreground">Try to recall the meaning, flip the card, then mark it for yourself.</p></div>
-      <div className="text-right text-xs text-muted-foreground"><span className="font-semibold text-foreground">{mastered}</span> of {VOCABULARY_CARDS.length} marked correct</div>
+      <div><p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase">{finalOnly ? "Final exam review" : "Vocabulary practice"}</p><h2 className="mt-1 text-2xl font-semibold tracking-tight">{finalOnly ? "Final vocabulary flashcards" : "Flashcards"}</h2><p className="mt-1 text-sm text-muted-foreground">Try to recall the meaning, flip the card, then mark it for yourself.</p></div>
+      <div className="text-right text-xs text-muted-foreground"><span className="font-semibold text-foreground">{mastered}</span> of {vocabularyCards.length} marked correct</div>
     </div>
     <div className="flex items-center gap-3"><Progress value={cards.length ? ((Math.min(index, cards.length) + (flipped ? 0.5 : 0)) / cards.length) * 100 : 100} className="h-2 flex-1"/><span className="text-xs tabular-nums text-muted-foreground">{card ? `${index + 1} / ${cards.length}` : "Done"}</span></div>
     <Card className="overflow-hidden rounded-3xl border-primary/15 bg-gradient-to-br from-card via-card to-primary/[0.07] shadow-[0_18px_54px_-36px_rgba(29,61,51,0.36)]">

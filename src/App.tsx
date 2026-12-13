@@ -169,6 +169,7 @@ export default function App() {
               <TabsTrigger value="practice">Practice</TabsTrigger>
               <TabsTrigger value="uses">Grammar uses</TabsTrigger>
               <TabsTrigger value="vocabulary">Vocabulary cards</TabsTrigger>
+              <TabsTrigger value="final-vocabulary">Final vocabulary</TabsTrigger>
             </TabsList>
             <TabsContent value="practice" className="animate-screen-enter">
               <Setup
@@ -204,6 +205,9 @@ export default function App() {
             </TabsContent>
             <TabsContent value="vocabulary" className="animate-screen-enter">
               <VocabularyFlashcards marks={vocabularyMarks} onMarks={setVocabularyMarks} />
+            </TabsContent>
+            <TabsContent value="final-vocabulary" className="animate-screen-enter">
+              <VocabularyFlashcards marks={vocabularyMarks} onMarks={setVocabularyMarks} finalOnly />
             </TabsContent>
           </Tabs>
         )}
