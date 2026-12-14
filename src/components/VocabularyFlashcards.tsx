@@ -78,6 +78,15 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
     setFlipped(false)
   }
 
+  function resetAll() {
+    if (!window.confirm("Reset all vocabulary progress? This will clear every correct and review mark.")) return
+    onMarks({})
+    setOrder(vocabularyCards.map((_, i) => i))
+    setPosition(0)
+    setReviewPile(false)
+    setFlipped(false)
+  }
+
   return <div className="mx-auto max-w-3xl space-y-5 pb-5">
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div><p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase">{finalOnly ? "Final exam review" : "Vocabulary practice"}</p><h2 className="mt-1 text-2xl font-semibold tracking-tight">{finalOnly ? "Final vocabulary flashcards" : "Flashcards"}</h2><p className="mt-1 text-sm text-muted-foreground">Try to recall the meaning, flip the card, then mark it for yourself.</p></div>
@@ -107,6 +116,7 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
     <div className="flex flex-wrap justify-center gap-2">
       <Button variant={reviewPile ? "default" : "outline"} className="min-h-11" onClick={() => { setReviewPile((value) => !value); setPosition(0); setFlipped(false) }}><RotateCcw className="size-4"/>{reviewPile ? "All cards" : `Review pile (${Object.values(marks).filter((mark) => mark === "incorrect").length})`}</Button>
       <Button variant="outline" className="min-h-11" onClick={shuffle}><Shuffle className="size-4"/>Shuffle</Button>
+      <Button variant="outline" className="min-h-11 text-rose-700 hover:bg-rose-50 hover:text-rose-800" onClick={resetAll}><RotateCcw className="size-4"/>Reset all</Button>
     </div>
     {card && flipped && <div className="grid grid-cols-2 gap-3"><Button className="min-h-14 border border-rose-700 bg-rose-600 font-semibold text-white shadow-sm hover:bg-rose-700" onClick={() => advance("incorrect")}><X className="size-5"/>Add to review pile</Button><Button className="min-h-14 border border-emerald-700 bg-emerald-600 font-semibold text-white shadow-sm hover:bg-emerald-700" onClick={() => advance("correct")}><Check className="size-5"/>Correct</Button></div>}
   </div>
