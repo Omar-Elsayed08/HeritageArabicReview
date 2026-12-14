@@ -20,7 +20,10 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
   const [position, setPosition] = useState(() => Math.min(Math.max(0, savedProgress.position), vocabularyCards.length))
   const [flipped, setFlipped] = useState(false)
   const [reviewPile, setReviewPile] = useState(savedProgress.reviewPile)
-  const [order, setOrder] = useState<number[]>(() => savedProgress.order.length === vocabularyCards.length ? savedProgress.order : vocabularyCards.map((_, i) => i))
+  const [order, setOrder] = useState<number[]>(() => {
+    const savedOrder = savedProgress.order.length === vocabularyCards.length ? savedProgress.order : vocabularyCards.map((_, i) => i)
+    return savedOrder.filter((i) => marks[vocabularyCards[i].arabic] !== "correct")
+  })
   const cards = useMemo(() => {
     const indexes = reviewPile ? order.filter((i) => marks[vocabularyCards[i].arabic] === "incorrect") : order
     return indexes.map((i) => vocabularyCards[i])
@@ -56,11 +59,16 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
     if (!card) return
     onMarks({ ...marks, [card.arabic]: mark })
     setFlipped(false)
-    setPosition((current) => current + (reviewPile && mark === "correct" ? 0 : 1))
+    if (mark === "correct") {
+      setOrder((current) => current.filter((i) => vocabularyCards[i].arabic !== card.arabic))
+      setPosition((current) => Math.min(current, Math.max(0, order.length - 1)))
+    } else {
+      setPosition((current) => current + 1)
+    }
   }
 
   function shuffle() {
-    const next = [...order]
+    const next = order.filter((i) => marks[vocabularyCards[i].arabic] !== "correct")
     for (let i = next.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1))
       ;[next[i], next[j]] = [next[j], next[i]]
