@@ -5,15 +5,22 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { FINAL_VOCABULARY_CARDS, VOCABULARY_CARDS } from "@/data/vocabulary"
 import { cn } from "@/lib/utils"
+import { usePersistentState } from "@/lib/storage"
 
 type Mark = Record<string, "correct" | "incorrect">
 
 export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { marks: Mark; onMarks: (marks: Mark) => void; finalOnly?: boolean }) {
   const vocabularyCards = finalOnly ? FINAL_VOCABULARY_CARDS : VOCABULARY_CARDS
-  const [position, setPosition] = useState(0)
+  const progressKey = finalOnly ? "ahq-final-vocabulary-progress" : "ahq-vocabulary-progress"
+  const [savedProgress, setSavedProgress] = usePersistentState(progressKey, {
+    position: 0,
+    order: vocabularyCards.map((_, i) => i),
+    reviewPile: false,
+  })
+  const [position, setPosition] = useState(() => Math.min(savedProgress.position, vocabularyCards.length))
   const [flipped, setFlipped] = useState(false)
-  const [reviewPile, setReviewPile] = useState(false)
-  const [order, setOrder] = useState<number[]>(() => vocabularyCards.map((_, i) => i))
+  const [reviewPile, setReviewPile] = useState(savedProgress.reviewPile)
+  const [order, setOrder] = useState<number[]>(() => savedProgress.order.length === vocabularyCards.length ? savedProgress.order : vocabularyCards.map((_, i) => i))
   const cards = useMemo(() => {
     const indexes = reviewPile ? order.filter((i) => marks[vocabularyCards[i].arabic] === "incorrect") : order
     return indexes.map((i) => vocabularyCards[i])
@@ -21,6 +28,10 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
   const index = position
   const card = cards[index]
   const mastered = vocabularyCards.filter(({ arabic }) => marks[arabic] === "correct").length
+
+  useEffect(() => {
+    setSavedProgress({ position, order, reviewPile })
+  }, [position, order, reviewPile, setSavedProgress])
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
