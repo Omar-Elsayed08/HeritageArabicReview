@@ -17,7 +17,7 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
     order: vocabularyCards.map((_, i) => i),
     reviewPile: false,
   })
-  const [position, setPosition] = useState(() => Math.min(savedProgress.position, vocabularyCards.length))
+  const [position, setPosition] = useState(() => Math.min(Math.max(0, savedProgress.position), vocabularyCards.length))
   const [flipped, setFlipped] = useState(false)
   const [reviewPile, setReviewPile] = useState(savedProgress.reviewPile)
   const [order, setOrder] = useState<number[]>(() => savedProgress.order.length === vocabularyCards.length ? savedProgress.order : vocabularyCards.map((_, i) => i))
@@ -28,6 +28,7 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
   const index = position
   const card = cards[index]
   const mastered = vocabularyCards.filter(({ arabic }) => marks[arabic] === "correct").length
+  const completed = vocabularyCards.filter(({ arabic }) => marks[arabic] === "correct" || marks[arabic] === "incorrect").length
 
   useEffect(() => {
     setSavedProgress({ position, order, reviewPile })
@@ -72,7 +73,7 @@ export function VocabularyFlashcards({ marks, onMarks, finalOnly = false }: { ma
   return <div className="mx-auto max-w-3xl space-y-5 pb-5">
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div><p className="text-[10px] font-semibold tracking-[0.18em] text-primary uppercase">{finalOnly ? "Final exam review" : "Vocabulary practice"}</p><h2 className="mt-1 text-2xl font-semibold tracking-tight">{finalOnly ? "Final vocabulary flashcards" : "Flashcards"}</h2><p className="mt-1 text-sm text-muted-foreground">Try to recall the meaning, flip the card, then mark it for yourself.</p></div>
-      <div className="text-right text-xs text-muted-foreground"><span className="font-semibold text-foreground">{mastered}</span> of {vocabularyCards.length} marked correct</div>
+      <div className="text-right text-xs text-muted-foreground"><span className="font-semibold text-foreground">{completed}</span> completed · <span className="font-semibold text-foreground">{Math.max(0, vocabularyCards.length - completed)}</span> remaining<br /><span>{mastered} correct</span></div>
     </div>
     <div className="flex items-center gap-3"><Progress value={cards.length ? ((Math.min(index, cards.length) + (flipped ? 0.5 : 0)) / cards.length) * 100 : 100} className="h-2 flex-1"/><span className="text-xs tabular-nums text-muted-foreground">{card ? `${index + 1} / ${cards.length}` : "Done"}</span></div>
     <Card className="overflow-hidden rounded-3xl border-primary/15 bg-gradient-to-br from-card via-card to-primary/[0.07] shadow-[0_18px_54px_-36px_rgba(29,61,51,0.36)]">
