@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { BookOpenText, Download, Layers, PanelsTopLeft, Play, Shuffle, X } from "lucide-react"
+import { BookOpenText, Download, GraduationCap, Layers, PanelsTopLeft, Play, Shuffle, X } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Setup } from "@/components/Setup"
 import { GrammarUses } from "@/components/GrammarUses"
@@ -223,6 +223,9 @@ export default function App() {
               </button>
               <button type="button" onClick={() => setSetupTab("vocabulary")} aria-current={setupTab === "vocabulary" ? "page" : undefined} className={`flex min-h-12 min-w-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[10px] font-medium transition-colors ${setupTab === "vocabulary" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"}`}>
                 <Layers className="size-5" />Words
+              </button>
+              <button type="button" onClick={() => setSetupTab("final-vocabulary")} aria-current={setupTab === "final-vocabulary" ? "page" : undefined} className={`flex min-h-12 min-w-[4.25rem] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[10px] font-medium transition-colors ${setupTab === "final-vocabulary" ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"}`}>
+                <GraduationCap className="size-5" />Final
               </button>
               {setupTab === "practice" && (() => {
                 const selected = Array.isArray(prefs.selected) ? prefs.selected : []
